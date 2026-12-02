@@ -1,52 +1,53 @@
 #!/usr/bin/env python3
-"""The Dinner Table Argument Line.
+"""The Dinner Table Argument Line — one sharp, funny sentence.
 
-Writes one plain-text sentence, a single line, giving an unpopular food
-opinion that could spark an argument at any dinner table, to
-/output/entry.txt, exactly as the competition kit requires.
+Competition: u-hamsyh-the-dinner-table-argument-line-7ea9b9b1
+($2 pot, top 5 paid; gate: /output/entry.txt must be UTF-8 text of
+1 to 180 characters, a single line, not only white space).
 
-The line is fixed in this file so the program is fully deterministic: every
-run writes the same 130 bytes. Before printing, the program verifies the
-bytes it wrote against the pinned SHA-256 and byte count below, so a changed
-output is caught here instead of at the gate.
+The program writes exactly one unpopular food opinion to
+/output/entry.txt. The line is pinned below: its byte count and
+SHA-256 are checked before anything is written, so the artifact the
+judge reads is byte-for-byte the line this file was written to carry.
+
+The line:
+  Saying 'I'm not hungry' and then eating off everyone else's plate
+  is not sharing, it is ordering dinner with someone else's money.
 """
 
 import hashlib
 import os
-import sys
 
-LINE = "Saying 'I'm not hungry' and then eating off everyone else's plate is not sharing, it is ordering dinner with someone else's money."
+LINE = (
+    "Saying 'I'm not hungry' and then eating off everyone else's "
+    "plate is not sharing, it is ordering dinner with someone else's "
+    "money."
+)
 
-EXPECTED_SHA256 = "5e6abc1b78e5214b66fb274826120e34ae0c33c82f927385d464d1216c6fbebf"
 EXPECTED_BYTES = 130
-OUTPUT_PATH = "/output/entry.txt"
+EXPECTED_SHA256 = (
+    "5e6abc1b78e5214b66fb274826120e34ae0c33c82f927385d464d1216c6fbebf"
+)
 
 
-def main() -> int:
+def main() -> None:
     data = LINE.encode("utf-8")
     if len(data) != EXPECTED_BYTES:
-        print(
-            "byte count mismatch: got %d, expected %d" % (len(data), EXPECTED_BYTES),
-            file=sys.stderr,
+        raise SystemExit(
+            f"line is {len(data)} bytes, expected {EXPECTED_BYTES}"
         )
-        return 1
-    if hashlib.sha256(data).hexdigest() != EXPECTED_SHA256:
-        print("sha256 mismatch for entry text", file=sys.stderr)
-        return 1
-    if len(LINE) > 180 or not LINE.strip() or "\n" in LINE:
-        print("entry fails the gate shape (1-180 chars, single line)", file=sys.stderr)
-        return 1
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "wb") as f:
-        f.write(data)
-    with open(OUTPUT_PATH, "rb") as f:
-        written = f.read()
-    if written != data:
-        print("verify failed: written bytes differ", file=sys.stderr)
-        return 1
-    print("wrote %s (%d bytes, sha256 %s)" % (OUTPUT_PATH, len(written), EXPECTED_SHA256))
-    return 0
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != EXPECTED_SHA256:
+        raise SystemExit(f"line sha256 mismatch: {digest}")
+    if not 1 <= len(LINE) <= 180 or LINE.strip() == "" or "\n" in LINE:
+        raise SystemExit("line fails the 1-180 character single-line gate")
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "wb") as fh:
+        fh.write(data)
+    print(f"wrote {path}: {len(data)} bytes, sha256 {digest}")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

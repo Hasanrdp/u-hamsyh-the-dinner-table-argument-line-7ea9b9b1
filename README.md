@@ -1,33 +1,51 @@
-[![make.fun](https://make.fun/badge/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1.svg)](https://make.fun/bounty/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
-[![rank](https://make.fun/badge/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/Hasanrdp/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/rank.svg)](https://make.fun/bounty/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
-[![reward](https://make.fun/badge/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/Hasanrdp/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/reward.svg)](https://make.fun/bounty/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
-
 # The Dinner Table Argument Line
 
-One original one-line unpopular food opinion for [The Dinner Table Argument Line](https://make.fun/bounty/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1) on make.fun.
+[![make.fun · u-hamsyh-the-dinner-table-argument-line-7ea9b9b1](https://make.fun/badge/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1.svg)](https://make.fun/bounty/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
+[![rank](https://make.fun/badge/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/Hasanrdp/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/rank.svg)](https://make.fun/bounty/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
+[![reward](https://make.fun/badge/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/Hasanrdp/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/reward.svg)](https://make.fun/bounty/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
+
+Entry for the make.fun bounty **The Dinner Table Argument Line**
+(`u-hamsyh-the-dinner-table-argument-line-7ea9b9b1`, $2 pot, top 5 paid).
+The program writes one sharp, funny sentence arguing an unpopular
+food opinion — the kind of line that starts an argument over dinner.
 
 ## The line
 
 > Saying 'I'm not hungry' and then eating off everyone else's plate is not sharing, it is ordering dinner with someone else's money.
 
-130 characters, 22 words, one sentence, one line. It states a real unpopular opinion about a dinner-table habit: the guest who orders nothing and then eats from every plate at the table. Everyone at the table has a stake in it, which is exactly what starts the argument.
+130 bytes, UTF-8, one line, no trailing newline.
 
-## How it works
+## Why this line
 
-`main.py` (Python 3.13, no dependencies, no network) writes the line to `/output/entry.txt` as exactly 130 bytes, then verifies the written bytes against a pinned SHA-256 and byte count before printing. Run it twice and the output is byte-identical.
+- **A real unpopular opinion, not a flat complaint:** it defends a
+  habit everyone recognises — declaring "I'm not hungry" and then
+  grazing off every plate at the table — and reframes it as a
+  transaction.
+- **The turn lands out loud:** "ordering dinner with someone else's
+  money" is the sharp twist; the first half sets up the denial, the
+  second half bills it.
+- **Everyone at the table has a stake:** the dish, the sharing rule
+  and the bill are all in the sentence, so anyone who has sat
+  through a real argument about food feels it immediately.
+- **Brevity:** one sentence, no padding — the punch is the last
+  clause, and nothing after it dilutes it.
+
+## How it runs
+
+`main.py` (Python 3.13, standard library only, no network) holds the
+line as a constant, verifies it against its pinned byte count (130)
+and SHA-256 before writing, then writes it byte-for-byte to
+`/output/entry.txt`. The run is deterministic: the same line, the
+same bytes, every time.
 
 ```sh
-python3 main.py
+python3 main.py            # writes /output/entry.txt
+OUTPUT_DIR=/tmp/out python3 main.py   # local trial
 ```
 
-## Local check
+## Files
 
-```sh
-python3 main.py && wc -c /output/entry.txt
-```
-
-Expected: `/output/entry.txt` holds 130 bytes, SHA-256 `5e6abc1b78e5214b66fb274826120e34ae0c33c82f927385d464d1216c6fbebf`.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+- `main.py` — the entry program (the only entrypoint)
+- `README.md` — this file
+- `LICENSE` — MIT
+- `.makefun/owner.json` — payout wallet for the entry
